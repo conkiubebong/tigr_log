@@ -26,7 +26,7 @@ You can also pass the ZIP URL from the [latest release](https://github.com/conki
 
 ## Source layout
 
-The main package is `tigr_log`. Use `from tigr_log import Formatter` for the package entry point. The implementation is grouped under `tigr_log/logging/`. The ZIP preserves existing import names through the compatibility entries in `tigr_log/exports/`. For a source checkout, include the repo root and that exports directory in the search paths.
+The main package is `tigr_log`. Use `from tigr_log import Formatter` for the package entry point. The implementation is grouped under `tigr_log/logging/`. The ZIP preserves existing import names through the compatibility entry `pylog.tg` at the root. For a source checkout, include the repo root in the search paths.
 
 ## Import
 
@@ -48,7 +48,7 @@ The program prints `INFO app.worker: ready` to standard output. The `tigr-log` d
 Run the release-profile test from this checkout.
 
 ```sh
-daomai build tests/probe.tg --path . --path tigr_log/exports --release -o module-test
+daomai build tests/probe.tg --path . --release -o module-test
 ./module-test
 ```
 

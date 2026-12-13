@@ -12,7 +12,7 @@ Install `tigr-log` with `daomai install tigr-log`. Import `tigr_log` for the cor
 
 Loggers with the same name share threshold configuration within the process. The logger's built-in output is standard output.
 
-The package entry `tigr_log/__init__.tg` and the compatibility entry `tigr_log/exports/pylog.tg` import `tigr_log/logging/pylog.tg`.
+The package entry `tigr_log/__init__.tg` and the compatibility entry `pylog.tg` import `tigr_log/logging/pylog.tg`.
 
 See the [consumer example](README.md#import).
 
@@ -25,7 +25,7 @@ Public API and dependency map for **tigr-log**, checked against `tigr_log/loggin
 - `tigr_log/logging/pylog.tg`
 
 - `tigr_log/__init__.tg`
-- `tigr_log/exports/pylog.tg`
+- `pylog.tg`
 
 ## Public API
 
@@ -48,10 +48,10 @@ Public API and dependency map for **tigr-log**, checked against `tigr_log/loggin
 ## Package entry points
 
 - `tigr_log` → `tigr_log/__init__.tg`
-- `pylog` → `tigr_log/exports/pylog.tg`
+- `pylog` → `pylog.tg`
 
 ## Dependencies
 
 - `tigr_log/logging/pylog.tg` → `time`
-- `tigr_log/exports/pylog.tg` → `tigr_log.logging.pylog`
+- `pylog.tg` → `tigr_log.logging.pylog`
 - `tigr_log/__init__.tg` → `tigr_log.logging.pylog`
