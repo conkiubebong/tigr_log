@@ -1,36 +1,14 @@
 # tigr-log
 
-Create and format application logging records.
-
-## Capabilities
-
-Install `tigr-log` with `daomai install tigr-log`. Import `tigr_log` for the core interface or `pylog` for compatibility exports including level constants. Uses the built-in `time` module for optional timestamps. Release verification covers Windows x64 and Linux x64.
-
-| Task | Public API | Source |
-| --- | --- | --- |
-| Configure named loggers and inherit thresholds through dotted names | `get_logger`, `basic_config`, `Logger.set_level`, `Logger.get_effective_level` | `tigr_log/logging/pylog.tg` |
-| Check severity and write enabled log messages to stdout | `Logger.is_enabled_for`, `Logger.info`, `Logger.warning`, `Logger.error` | `tigr_log/logging/pylog.tg` |
-| Format a record for display with an optional runtime clock prefix | `Formatter.format`, `pylog.level_name` | `tigr_log/logging/pylog.tg` |
-
-Loggers with the same name share threshold configuration within the process. The logger's built-in output is standard output.
+Application logging for Tigr: named loggers, severity thresholds inherited through dotted names, and `LEVEL name: message` records on standard output. The API is a subset shaped like Python's `logging`. Verified on Windows x64 and Linux x64.
 
 ## Install
-
-Run from the consumer project's directory.
 
 ```sh
 daomai install tigr-log
 ```
 
-You can also pass the ZIP URL from the [latest release](https://github.com/conkiubebong/tigr-log/releases/latest) to `daomai install`.
-
-## Source layout
-
-The main package is `tigr_log`. Use `from tigr_log import Formatter` for the package entry point. The implementation is grouped under `tigr_log/logging/`. The ZIP preserves existing import names through the compatibility entry `pylog.tg` at the root. For a source checkout, include the repo root in the search paths.
-
-## Import
-
-Save as `app.tg` and run `daomai run app.tg` after installation.
+## Quick start
 
 ```tigr
 from pylog import INFO, basic_config, get_logger
@@ -41,43 +19,14 @@ logger.debug("hidden")
 logger.info("ready")
 ```
 
-The program prints `INFO app.worker: ready` to standard output. The `tigr-log` distribution exposes `pylog.tg` as `pylog` and uses the compiler's built-in `time` module for optional timestamps.
+The program prints `INFO app.worker: ready`.
 
-## Test
+## Imports
 
-Run the release-profile test from this checkout.
+| Import | Gives | Page |
+|---|---|---|
+| `log` | the whole public API (in releases after v0.1.5) | [Loggers and levels](log/docs/loggers.md) |
+| `pylog` | the whole public API | [Loggers and levels](log/docs/loggers.md) |
+| `tigr_log` | `Formatter`, `Logger`, `basic_config`, `get_logger` (no level constants or `level_name`) | [Output and formatting](log/docs/formatting.md) |
 
-```sh
-daomai build tests/probe.tg --path . --release -o module-test
-./module-test
-```
-
-On Windows use `module-test.exe` for the output and executable. Verified native hosts: windows-x64, linux-x64.
-
-## Metadata and license
-
-[update.json](update.json) records the release ZIP, SHA-256, public imports and dependencies.
-
-[LICENSE](LICENSE)
-
-## API reference
-
-Import public names with `from pylog import <name>`.
-
-| API | Behavior |
-| --- | --- |
-| `NOTSET`, `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL` | Level constants `0`, `10`, `20`, `30`, `40` and `50`. `NOTSET` inherits the nearest configured ancestor severity. |
-| `level_name(level)` | Return the highest named severity at or below the supplied level, defaulting to `NOTSET`. |
-| `basic_config(level)` | Set the root threshold. The initial root threshold is `WARNING`. |
-| `get_logger(name)`, `Logger(name)` | Create a handle with the given name. Handles for the same name share configuration. An empty name denotes the root. |
-| `Logger.set_level(level)` | Set a named threshold or use `NOTSET` to inherit. |
-| `Logger.get_effective_level()` | Read the threshold inherited through dotted parents or from the root. |
-| `Logger.is_enabled_for(level)` | Test whether the supplied severity meets the effective threshold. |
-| `Logger.debug(msg)`, `Logger.info(msg)`, `Logger.warning(msg)`, `Logger.error(msg)`, `Logger.critical(msg)` | Log at the respective severity. Enabled records print to standard output as `LEVEL name: message`. |
-| `Formatter(include_timestamp).format(level, name, msg)` | Format a record without emitting it. An empty name displays as `root`. A timestamp-enabled formatter prefixes the runtime clock value. |
-
-
-## Module map
-
-See [MODULE_MAP.md](MODULE_MAP.md) for source ownership, public API signatures and import/dependency edges.
-
+Full index: [log/docs/README.md](log/docs/README.md). Licence: [MIT](log/LICENSE).
