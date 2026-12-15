@@ -1,6 +1,10 @@
 {
   "name": "tigr_log",
   "description": "Create and format application logging records.",
+  "summary": "Application logging with named loggers, severity thresholds inherited through dotted names and LEVEL name: message output on stdout.",
+  "domain": "observability",
+  "use_when": "Emit leveled log records from a Tigr app using a Python logging style API; not a metrics or tracing tool.",
+  "keywords": ["logging", "logger", "log level", "debug", "info", "python logging", "basic_config"],
   "latest": "v0.2.0",
   "versions": {
     "v0.1.5": {
