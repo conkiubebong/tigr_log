@@ -1,2 +1,2 @@
-# Public entry point for tigr-log.
+# Public entry point for tigr_log.
 from tigr_log.logging.pylog import Formatter, Logger, basic_config, get_logger

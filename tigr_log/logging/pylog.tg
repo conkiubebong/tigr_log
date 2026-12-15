@@ -1,4 +1,4 @@
-# Pure-Tigr port of a Python-`logging`-shaped subset of the API described in tigr-log's
+# Pure-Tigr port of a Python-`logging`-shaped subset of the API described in tigr_log's
 # README (getLogger, Logger.debug/info/warning/error/critical, dotted-name hierarchy with
 # effective-level inheritance, a Formatter producing "LEVEL name: message").
 #
@@ -39,12 +39,12 @@
 #   `.tg` source. `print()` only ever writes to stdout (confirmed in
 #   crates/tigr_sema/src/call.rs: `file=`/`flush=` kwargs on `print()` are explicitly rejected as
 #   "deferred/unsupported"). `sys.stderr` exists only as the placeholder string `"<stderr>"` for
-#   introspection (crates/tigr_eval/src/stdlib_sys.rs), not a writable stream. The tigr-log
+#   introspection (crates/tigr_eval/src/stdlib_sys.rs), not a writable stream. The tigr_log
 #   README's own suggestion to "reuse the main stdlib's existing `Machine.stderr` incremental-
 #   output mechanism" does not correspond to anything reachable from `.tg` source today -- it
 #   may exist only as an internal Rust-side diagnostics path. So this module's default handler
 #   writes to STDOUT via `print()`, not stderr, which is a real behavior difference from both
-#   Python's `logging` (stderr by default) and the original Rust `tigr-log` crate.
+#   Python's `logging` (stderr by default) and the original Rust `tigr_log` crate.
 
 import time as pylog_time
 
