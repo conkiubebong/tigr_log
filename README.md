@@ -1,11 +1,11 @@
-# tigr-log
+# tigr_log
 
 Application logging for Tigr: named loggers, severity thresholds inherited through dotted names, and `LEVEL name: message` records on standard output. The API is a subset shaped like Python's `logging`. Verified on Windows x64 and Linux x64.
 
 ## Install
 
 ```sh
-daomai install tigr-log
+daomai install tigr_log
 ```
 
 ## Quick start

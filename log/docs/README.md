@@ -1,4 +1,4 @@
-# tigr-log documentation
+# tigr_log documentation
 
 - [Loggers and levels](loggers.md): levels, named loggers, inherited thresholds.
 - [Output and formatting](formatting.md): where records go, `Formatter`, timestamps, limits.
@@ -8,10 +8,10 @@
 Run from the consumer project's directory.
 
 ```sh
-daomai install tigr-log
+daomai install tigr_log
 ```
 
-You can also pass the ZIP URL from the [latest release](https://github.com/conkiubebong/tigr-log/releases/latest) to `daomai install`.
+You can also pass the ZIP URL from the [latest release](https://github.com/conkiubebong/tigr_log/releases/latest) to `daomai install`.
 
 ## Imports
 

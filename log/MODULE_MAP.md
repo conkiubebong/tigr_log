@@ -1,8 +1,8 @@
 # Module map
 
-Public API and dependency map for **tigr-log**, checked against `tigr_log/logging/pylog.tg`. Paths are relative to the repository root. User documentation: [docs/README.md](docs/README.md).
+Public API and dependency map for **tigr_log**, checked against `tigr_log/logging/pylog.tg`. Paths are relative to the repository root. User documentation: [docs/README.md](docs/README.md).
 
-- Distribution/import identifiers: `tigr-log`, `log`, `tigr_log`, `pylog`
+- Distribution/import identifiers: `tigr_log`, `log`, `tigr_log`, `pylog`
 
 ## Source ownership
 
